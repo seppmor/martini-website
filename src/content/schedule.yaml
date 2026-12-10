@@ -16,6 +16,7 @@ main:
       title: Trauung
       description: Wir sagen Ja in Mettmann.
       place: ceremony
+      reminder: Bitte lasst Eure Handys während der Trauung ausgeschaltet.
     - datetime: "2027-07-17T15:00:00+02:00"
       time: ca. 15:00 Uhr
       title: Erfrischung und Glückwünsche

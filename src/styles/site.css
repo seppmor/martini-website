@@ -1149,6 +1149,27 @@ h1 {
   font-weight: 700;
 }
 
+.program-content .program-reminder {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: 1px solid rgba(168, 109, 8, 0.3);
+  color: var(--color-ink);
+  background: rgba(255, 248, 236, 0.58);
+  line-height: 1.4;
+}
+
+.program-reminder svg {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  color: var(--color-gold);
+}
+
 .info-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

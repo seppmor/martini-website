@@ -153,6 +153,7 @@ const schedule = defineCollection({
         title: z.string(),
         description: z.string(),
         place: z.enum(["ceremony", "celebration"]).optional(),
+        reminder: z.string().optional(),
       }),
     ),
   }),
