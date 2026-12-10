@@ -147,7 +147,7 @@ const schedule = defineCollection({
     intro: z.string(),
     ariaLabel: z.string(),
     dinnerRequest: z.object({
-      recipientEmail: z.string(),
+      recipientEmail: z.email(),
       buttonLabel: z.string(),
       title: z.string(),
       intro: z.string(),

@@ -126,5 +126,5 @@ Dieses Log haelt technische und organisatorische Entscheidungen fest. Statuswert
 
 - Status: Entschieden
 - Kontext: Gaeste sollen vegetarische oder vegane Ernaehrung, Unvertraeglichkeiten und weitere Wuensche zum Dinner mitteilen koennen.
-- Entscheidung: Ein Dialog beim Dinner erzeugt aus den Angaben einen E-Mail-Entwurf. Die Webseite speichert oder versendet die Angaben nicht selbst. Die Empfaengeradresse bleibt auf Wunsch vorerst leer und muss bis zu ihrer Ergaenzung im E-Mail-Programm eingegeben werden.
-- Konsequenz: Fuer den vollstaendigen Versandablauf muss spaeter `recipientEmail` in `src/content/schedule.yaml` eingetragen werden.
+- Entscheidung: Ein Dialog beim Dinner erzeugt aus den Angaben einen E-Mail-Entwurf an `martini1707era@gmail.com`. Die Webseite speichert oder versendet die Angaben nicht selbst.
+- Konsequenz: Gaeste muessen den Entwurf in ihrem E-Mail-Programm noch absenden. Die Empfaengeradresse kann spaeter in `src/content/schedule.yaml` geaendert werden.
