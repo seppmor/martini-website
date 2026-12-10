@@ -54,7 +54,7 @@ const { content } = Astro.props;
     </label>
 
     <p class="dinner-request-help">
-      Beim Absenden öffnet sich ein E-Mail-Entwurf. Bitte {content.recipientEmail ? "sendet ihn dort noch ab." : "ergänzt dort die Empfängeradresse und sendet ihn anschließend ab."}
+      Beim Absenden öffnet sich ein E-Mail-Entwurf. Bitte sendet ihn dort noch ab.
     </p>
     <button class="dinner-request-submit" type="submit">E-Mail-Entwurf öffnen</button>
   </form>
@@ -98,6 +98,6 @@ const { content } = Astro.props;
       name,
     ].join("\n");
 
-    window.location.href = `mailto:${recipient ?? ""}?subject=${encodeURIComponent(form.dataset.subject ?? "")}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(form.dataset.subject ?? "")}&body=${encodeURIComponent(body)}`;
   });
 </script>
