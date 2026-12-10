@@ -14,3 +14,13 @@ main:
       answer: Gerne schick und festlich, aber so, dass Ihr Euch wohlfühlt. Bitte keine Jeans, Jogginghose, Weiß oder Rot.
     - question: Wann lohnt es sich wiederzukommen?
       answer: Ablauf und Dresscode sind eingetragen. Details zu Anreise, Parken und Übernachtung folgen noch.
+    - question: Du hast einen wichtigen Hinweis für Speis und Trank (Allergien, Essgewohnheiten, etc.)?
+      answer: Bitte sage uns bis zum 15.Februar Bescheid, damit wir dies bei der Essensplanung entsprechend berücksichtigen können.
+    - question: Du möchtest uns zu unserer Hochzeit zusätzlich zu Deiner Anwesenheit eine Aufmerksamkeit zukommen lassen?
+      answer: Wir würden uns über eine Finanzspritze für unsere Flitterwochen freuen.
+    - question: Ihr möchtet etwas zur Abendunterhaltung beitragen?
+      answer: Bitte meldet Euch frühzeitig bei unseren Trauzeugen und plant einen Zeitraum von maximal 5 Minuten pro Programmpunkt ein, damit genug Zeit für das Tanzbein bleibt.
+    - question: Habt Ihr ein absolutes Lieblingslied für die beste Party des Jahres?
+      answer: Schickt es uns gerne zu und vielleicht schafft es Euer Song in die Playlist.
+    - question: Euren Kids fallen die Augen zu aber Ihr wollt die beste Party des Jahres noch weiter genießen?
+      answer: Kein Problem. Ein seperater Schlafraum für die Kurzen steht zur Verfügung.
