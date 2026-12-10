@@ -1,0 +1,103 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  content: CollectionEntry<"schedule">["data"]["dinnerRequest"];
+}
+
+const { content } = Astro.props;
+---
+
+<button class="dinner-request-trigger" type="button" data-dinner-request-open>
+  {content.buttonLabel}
+</button>
+
+<dialog class="dinner-request-dialog" aria-labelledby="dinner-request-title" data-dinner-request-dialog>
+  <form data-dinner-request-form data-recipient={content.recipientEmail} data-subject={content.mailSubject}>
+    <button class="dinner-request-close" type="button" aria-label="Schließen" data-dinner-request-close>×</button>
+    <h2 id="dinner-request-title">{content.title}</h2>
+    <p>{content.intro}</p>
+
+    <label class="dinner-request-name">
+      Euer Name <span aria-hidden="true">*</span>
+      <input name="guestName" type="text" autocomplete="name" required />
+    </label>
+
+    <fieldset>
+      <legend>Ernährung</legend>
+      <label><input type="radio" name="diet" value="Keine besondere Ernährung" checked /> Keine besondere Ernährung</label>
+      <label><input type="radio" name="diet" value="Vegetarisch" /> Vegetarisch</label>
+      <label><input type="radio" name="diet" value="Vegan" /> Vegan</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Unverträglichkeiten oder Allergien</legend>
+      <p class="dinner-request-help">Mehrfachauswahl möglich.</p>
+      {[
+        "Gluten",
+        "Laktose / Milchprodukte",
+        "Nüsse",
+        "Erdnüsse",
+        "Ei",
+        "Soja",
+        "Fisch",
+        "Schalentiere",
+        "Sesam",
+      ].map((item) => (
+        <label><input type="checkbox" name="intolerance" value={item} /> {item}</label>
+      ))}
+    </fieldset>
+
+    <label class="dinner-request-other">
+      Sonstiges oder genauere Hinweise
+      <textarea name="other" rows="3" placeholder="Was sollen wir zusätzlich wissen?"></textarea>
+    </label>
+
+    <p class="dinner-request-help">
+      Beim Absenden öffnet sich ein E-Mail-Entwurf. Bitte {content.recipientEmail ? "sendet ihn dort noch ab." : "ergänzt dort die Empfängeradresse und sendet ihn anschließend ab."}
+    </p>
+    <button class="dinner-request-submit" type="submit">E-Mail-Entwurf öffnen</button>
+  </form>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("[data-dinner-request-dialog]");
+  const trigger = document.querySelector<HTMLButtonElement>("[data-dinner-request-open]");
+  const close = document.querySelector<HTMLButtonElement>("[data-dinner-request-close]");
+  const form = document.querySelector<HTMLFormElement>("[data-dinner-request-form]");
+
+  trigger?.addEventListener("click", () => dialog?.showModal());
+  close?.addEventListener("click", () => dialog?.close());
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog?.addEventListener("close", () => trigger?.focus({ preventScroll: true }));
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const data = new FormData(form);
+    const recipient = form.dataset.recipient;
+
+    const name = String(data.get("guestName") ?? "").trim();
+    const diet = String(data.get("diet") ?? "Keine Angabe");
+    const intolerances = data.getAll("intolerance").map(String);
+    const other = String(data.get("other") ?? "").trim();
+    const body = [
+      "Hallo Luca und Caro,",
+      "",
+      "für das Dinner bei Eurer Hochzeit möchten wir Folgendes mitteilen:",
+      "",
+      `Name: ${name}`,
+      `Ernährung: ${diet}`,
+      `Unverträglichkeiten / Allergien: ${intolerances.length ? intolerances.join(", ") : "Keine angegeben"}`,
+      `Sonstiges: ${other || "Keine Angabe"}`,
+      "",
+      "Liebe Grüße",
+      name,
+    ].join("\n");
+
+    window.location.href = `mailto:${recipient ?? ""}?subject=${encodeURIComponent(form.dataset.subject ?? "")}&body=${encodeURIComponent(body)}`;
+  });
+</script>

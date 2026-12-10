@@ -5,6 +5,12 @@ main:
     Vom Ankommen in Mettmann bis zur Party im Wasserschloss: hier findet Ihr
     die wichtigsten Zeiten auf einen Blick.
   ariaLabel: Tagesablauf am 17. Juli 2027
+  dinnerRequest:
+    recipientEmail: ""
+    buttonLabel: Unverträglichkeiten & Sonderwünsche mitteilen
+    title: Wünsche zum Dinner
+    intro: Teilt uns bitte mit, was wir beim Essen für Euch beachten sollen.
+    mailSubject: Hochzeit 17.07.2027 – Essen und Unverträglichkeiten
   items:
     - datetime: "2027-07-17T13:30:00+02:00"
       time: ca. 13:30 Uhr
@@ -34,6 +40,7 @@ main:
       time: ca. 19:30 Uhr
       title: Dinner
       description: Gemeinsames Abendessen in der Location.
+      dinnerRequest: true
     - datetime: "2027-07-17T21:00:00+02:00"
       time: ca. 21:00 Uhr
       title: Programm

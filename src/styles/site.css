@@ -1170,6 +1170,127 @@ h1 {
   color: var(--color-gold);
 }
 
+.dinner-request-trigger,
+.dinner-request-submit {
+  margin-top: 16px;
+  padding: 11px 18px;
+  border: 1px solid var(--color-gold);
+  border-radius: 2px;
+  color: var(--color-ink);
+  background: var(--color-cream);
+  font: inherit;
+  cursor: pointer;
+}
+
+.dinner-request-trigger:hover,
+.dinner-request-submit:hover {
+  background: var(--color-paper-deep);
+}
+
+.dinner-request-dialog {
+  width: min(520px, calc(100vw - 32px));
+  max-height: min(88dvh, 760px);
+  margin: auto;
+  padding: clamp(24px, 5vw, 36px);
+  overflow-y: auto;
+  border: 1px solid var(--color-gold);
+  border-radius: 4px;
+  color: var(--color-ink);
+  background: var(--color-cream);
+  box-shadow: 0 24px 80px rgba(32, 30, 25, 0.28);
+}
+
+.dinner-request-dialog::backdrop {
+  background: rgba(32, 30, 25, 0.56);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.dinner-request-dialog form {
+  display: grid;
+  gap: 18px;
+}
+
+.dinner-request-dialog h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 7vw, 2.8rem);
+  line-height: 1;
+}
+
+.dinner-request-dialog p {
+  margin: 0;
+}
+
+.dinner-request-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: 0;
+  color: var(--color-ink);
+  background: transparent;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dinner-request-name,
+.dinner-request-other {
+  display: grid;
+  gap: 7px;
+}
+
+.dinner-request-dialog input[type="text"],
+.dinner-request-dialog textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(168, 109, 8, 0.48);
+  border-radius: 2px;
+  color: var(--color-ink);
+  background: #fff;
+  font: inherit;
+}
+
+.dinner-request-dialog fieldset {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid rgba(168, 109, 8, 0.32);
+}
+
+.dinner-request-dialog legend {
+  padding: 0 6px;
+  font-weight: 700;
+}
+
+.dinner-request-dialog fieldset label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.dinner-request-dialog input[type="radio"],
+.dinner-request-dialog input[type="checkbox"] {
+  flex: none;
+  margin: 5px 0 0;
+  accent-color: var(--color-gold);
+}
+
+.dinner-request-dialog .dinner-request-help {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.dinner-request-submit {
+  justify-self: start;
+  margin-top: 0;
+  background: var(--color-paper-deep);
+}
+
 .info-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

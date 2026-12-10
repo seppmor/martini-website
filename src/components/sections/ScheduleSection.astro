@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import SectionHeading from "../ui/SectionHeading.astro";
+import DinnerRequest from "./DinnerRequest.astro";
 
 interface Props {
   content: CollectionEntry<"schedule">["data"];
@@ -39,6 +40,7 @@ const places = {
                 <span>{item.reminder}</span>
               </p>
             )}
+            {item.dinnerRequest && <DinnerRequest content={content.dinnerRequest} />}
           </div>
         </li>
       ))

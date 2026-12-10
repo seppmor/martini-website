@@ -146,6 +146,13 @@ const schedule = defineCollection({
     title: z.string(),
     intro: z.string(),
     ariaLabel: z.string(),
+    dinnerRequest: z.object({
+      recipientEmail: z.string(),
+      buttonLabel: z.string(),
+      title: z.string(),
+      intro: z.string(),
+      mailSubject: z.string(),
+    }),
     items: z.array(
       z.object({
         datetime: z.string().optional(),
@@ -154,6 +161,7 @@ const schedule = defineCollection({
         description: z.string(),
         place: z.enum(["ceremony", "celebration"]).optional(),
         reminder: z.string().optional(),
+        dinnerRequest: z.boolean().optional(),
       }),
     ),
   }),
