@@ -121,3 +121,10 @@ Dieses Log haelt technische und organisatorische Entscheidungen fest. Statuswert
 - Kontext: Die bisherige Seite lag in einer grossen HTML-Datei. Inhaltsaenderungen und strukturelle Anpassungen konnten dadurch unbeabsichtigt andere Bereiche beeinflussen. Die meisten Gaeste werden die Seite mobil aufrufen.
 - Entscheidung: Die Seite wird mit Astro und TypeScript statisch erzeugt. Jeder sichtbare Bereich ist eine eigene Astro-Komponente. Redaktionelle Texte liegen in validierten YAML-Dateien; gemeinsame Fakten wie Datum, Uhrzeiten und Orte werden zentral gehalten und per Props uebergeben. JavaScript bleibt auf Countdown, Navigation und Lazy Loading begrenzt.
 - Konsequenz: Inhalte koennen ohne Eingriff in das Markup angepasst werden, Komponenten lassen sich getrennt weiterentwickeln und die mobile Seite laedt nur wenig clientseitiges JavaScript. Cloudflare Pages baut mit `pnpm build` in den Ausgabeordner `dist`.
+
+## D-018: Dinner-Wuensche per E-Mail-Entwurf
+
+- Status: Entschieden
+- Kontext: Gaeste sollen vegetarische oder vegane Ernaehrung, Unvertraeglichkeiten und weitere Wuensche zum Dinner mitteilen koennen.
+- Entscheidung: Ein Dialog beim Dinner erzeugt aus den Angaben einen E-Mail-Entwurf. Die Webseite speichert oder versendet die Angaben nicht selbst. Die Empfaengeradresse bleibt auf Wunsch vorerst leer und muss bis zu ihrer Ergaenzung im E-Mail-Programm eingegeben werden.
+- Konsequenz: Fuer den vollstaendigen Versandablauf muss spaeter `recipientEmail` in `src/content/schedule.yaml` eingetragen werden.
